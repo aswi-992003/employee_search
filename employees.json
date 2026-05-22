@@ -1,0 +1,27 @@
+[
+  { "id": 1, "name": "Aswini", "department": "Software developer","Email":"aswini999@gmail.com" },
+  { "id": 2, "name": "Aishwarya", "department": "Application Team","Email":"aishwarya888@gmail.com" },
+  { "id": 3, "name": "Bhanu", "department": "HR","Email":"bhanu777@gmail.com" },
+  { "id": 4, "name": "Charanya", "department": "Software developer","Email":"charanya555@gmail.com" },
+  { "id": 5, "name": "Ganesh", "department": "Application Team","Email":"ganesh666@gmail.com" },
+  { "id": 6, "name": "scout", "department": "Application Team","Email":"scout111@gmail.com" },
+  { "id": 7, "name": "Abhigna", "department": "Software developer","Email":"abhigna222@gmail.com"},
+  { "id": 8, "name": "Harika", "department": "Software developer","Email":"harika888@gmail.com"},
+  { "id": 9, "name": "Manogna", "department": "Software developer","Email":"manogna984@gmail.com"},
+  { "id": 10, "name": "Mounika", "department": "Application Team","Email":"mounika098@gmail.com"},
+  { "id": 11, "name": "Sumanth", "department": "Job Search Team","Email":"sumanth965@gmail.com"},
+  { "id": 12, "name": "Sudeekshna", "department": "Job Search Team","Email":"sudeekshna874@gmail.com"},
+  { "id": 13, "name": "Himaj", "department": "Job Search Team","Email":"himaj.reddyp@gmail.com"},
+  { "id": 14, "name": "Pranay", "department": "Job Search Team","Email":"pranay745@gmail.com"},
+  { "id": 15, "name": "Pavan", "department": "Application Team","Email":"pavan156@gmail.com"},
+  { "id": 16, "name": "Ravi Teja", "department": "Application Team","Email":"ravi teja026@gmail.com"},
+  { "id": 17, "name": "Shalini", "department": "HR","Email":"shalini856@gmail.com"},
+  { "id": 18, "name": "Vamsi", "department": "CEO","Email":"vamsi854@gmail.com"},
+  { "id": 19, "name": "Sathish", "department": "Technical Head","Email":"sathish789@gmail.com"},
+  { "id": 20, "name": "Poojitha", "department": "Application Team","Email":"poojitha875@gmail.com"},
+  { "id": 21, "name": "Prasanna", "department": "Application Team","Email":"prasanna456@gmail.com"},
+  { "id": 22, "name": "Vasudha", "department": "Software developer","Email":"vasudha987@gmail.com"},
+  { "id": 22, "name": "Majeed", "department": "Floor Manager","Email":"majeed234@gmail.com"},
+  { "id": 22, "name": "Majeed", "department": "Floor Manager","Email":"majeed234@gmail.com"}
+
+]

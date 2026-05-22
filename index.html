@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" onload="document.getElementById('search-input').focus()">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Autocomplete Search</title>
+  
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+
+    .search-container {
+      max-width: 400px;
+      margin-left: 500px;
+      margin-right: 100px;
+      margin-bottom: 0px;
+      margin-top: 0px;
+      text-align: left;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 8px;
+      font-size: 16px;
+      border: 2px solid #000;
+      box-sizing: border-box;
+    
+    }
+
+    .search-btn {
+      padding: 8px 14px;
+      font-size: 16px;
+      border: 2px solid black;
+      background-color:darkgrey;
+      cursor: pointer;
+      border-style: solid;
+      border-radius: 50vh;
+      border-width: 0cqmax;
+      
+    }
+
+    .search-btn:hover {
+      background-color:slategray
+    }
+
+    #suggestions {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    #suggestions li {
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+
+    #suggestions li:hover {
+      background: #f0f0f0;
+    }
+
+    #no-results {
+      margin-top: 8px;
+      color: #888;
+      font-size: 14px;
+      display: none;
+    }
+
+    #details {
+      margin-top: 20px;
+      padding: 10px;
+      border: 2px solid #000;
+      border-radius: 6px;
+      display: none;
+    }
+    .image{
+        margin-left:100px;
+        margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+     <img class="image" src="./midh techlogo.jpeg " alt="">
+    
+  <div class="search-container">
+    <h2 style="color:midnightblue;"><marquee>MIDH TECHNOLOGIES Inc<strong></marquee></h2>
+    <h2>Employee Search</h2>
+
+    <!-- Input + Search Button -->
+    <div class="search-row">
+        
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Type a name, number, or email..."
+        autocomplete="off"
+      >
+      <button type="button" class="search-btn" id="search-btn">Search</button>
+    </div>
+
+    <ul id="suggestions"></ul>
+    <div id="no-results">No matches found</div>
+
+    <!-- For showing full details -->
+    <div id="details"></div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search-input');
+    const suggestionsList = document.getElementById('suggestions');
+    const noResults = document.getElementById('no-results');
+    const searchButton = document.getElementById('search-btn');
+    const detailsBox = document.getElementById('details');
+
+    const API_BASE = 'http://127.0.0.1:8000';
+
+    let timeoutId = null;
+
+    window.onload = () => searchInput.focus();
+
+    // ------------------ Autocomplete Rendering ------------------
+    function renderSuggestions(data) {
+      suggestionsList.innerHTML = '';
+
+      if (!data || data.length === 0) {
+        noResults.style.display = 'block';
+        return;
+      }
+
+      noResults.style.display = 'none';
+
+      data.forEach(emp => {
+        const li = document.createElement('li');
+        li.innerHTML=`
+        <strong>${emp.name}</strong><br>
+        ID:${emp.id}|Dept:${emp.department||'No dept'}<br>
+        Email:${emp.Email}
+        `;
+        li.addEventListener('click', () => {
+          searchInput.value = emp.name;
+          suggestionsList.innerHTML = '';
+        });
+        suggestionsList.appendChild(li);
+      });
+    }
+
+    async function fetchSuggestions(query) {
+      try {
+        const response = await fetch(`${API_BASE}/suggest?q=${encodeURIComponent(query)}`);
+        const data = await response.json();
+        renderSuggestions(data);
+      } catch (error) {
+        console.error('Error fetching suggestions:', error);
+      }
+    }
+
+    // Autocomplete key typing
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim();
+
+      if (query.length === 0) {
+        suggestionsList.innerHTML = '';
+        noResults.style.display = 'none';
+        return;
+      }
+
+      if (timeoutId) clearTimeout(timeoutId);
+
+      timeoutId = setTimeout(() => fetchSuggestions(query), 200);
+    });
+
+    // ------------------ SEARCH BUTTON (SHOW DETAILS) ------------------
+    searchButton.addEventListener('click', async () => {
+      const query = searchInput.value.trim();
+
+      if (query.length === 0) {
+        detailsBox.style.display = 'none';
+        alert("Please type something!");
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/suggest?q=${encodeURIComponent(query)}`);
+        const result = await response.json();
+
+        if (result.length === 0) {
+          detailsBox.style.display = 'block';
+          detailsBox.innerHTML = "<strong>No employee found.</strong>";
+          return;
+        }
+
+        // Show full employee details
+        let html = "<h3>Employee Details</h3>";
+        result.forEach(emp => {
+          html += `
+            <p>
+              <strong>ID:</strong> ${emp.id}<br>
+              <strong>Name:</strong> ${emp.name}<br>
+              <strong>Department:</strong> ${emp.department || 'N/A'}<br>\
+              <strong>Email:</strong>${emp.Email}
+            </p>
+            <hr>
+          `;
+        });
+
+        detailsBox.innerHTML = html;
+        detailsBox.style.display = 'block';
+
+      } catch (error) {
+        console.error("Search button error:", error);
+      }
+    });
+  </script>
+</body>
+</html>
